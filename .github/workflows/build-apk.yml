@@ -23,9 +23,9 @@ jobs:
         with:
           gradle-version: '9.6.0'
       - name: Build debug APK
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle -p LiniyaOkopov_AndroidStudio --no-daemon :app:assembleDebug
       - name: Prepare APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk LiniyaOkopov.apk
+        run: cp LiniyaOkopov_AndroidStudio/app/build/outputs/apk/debug/app-debug.apk LiniyaOkopov.apk
       - name: Publish APK
         uses: softprops/action-gh-release@v2
         with:
